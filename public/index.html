@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palmyra Publisher</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><b>Palmyra Publisher</b><span id="acctLabel">@traditionalbypalmyra</span></div>
+    <nav>
+      <a href="#nou" data-v="nou">Postare nouă</a>
+      <a href="#istoric" data-v="istoric">Programări &amp; istoric</a>
+      <a href="#conturi" data-v="conturi">Conturi</a>
+    </nav>
+    <a class="logout" href="/logout">Ieși</a>
+  </div>
+</header>
+
+<main>
+  <div id="flash"></div>
+
+  <!-- ───── PORTAL CONTURI ───── -->
+  <section class="view" id="v-conturi">
+    <div class="head">
+      <div><h2>Conturi</h2><p>Conectează-te o singură dată la fiecare platformă. Aplicația ține minte conexiunea și publică în numele tău.</p></div>
+    </div>
+    <div class="portal" id="portal"></div>
+  </section>
+
+  <!-- ───── POSTARE NOUĂ ───── -->
+  <section class="view" id="v-nou">
+    <div class="head">
+      <div><h2>Postare nouă</h2><p>Încarci materialul, bifezi unde apare, scrii textul și alegi ora pentru fiecare platformă.</p></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="step">1</span> Materialul</h3>
+      <div class="drop" id="drop">
+        <b>Trage aici fotografiile sau video-ul</b> sau apasă pentru a alege<br>
+        <span class="hint">Foto: JPG/PNG/WebP (se convertesc automat în JPG) · Video: MP4 sau MOV · ordinea de aici = ordinea din carusel</span>
+        <input type="file" id="fileIn" multiple accept="image/*,video/mp4,video/quicktime" hidden>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="step">2</span> Textul de bază</h3>
+      <textarea id="baseText" placeholder="Descrierea comună, cu hashtag-uri. Se copiază automat în fiecare destinație bifată — apoi o poți modifica separat pentru fiecare."></textarea>
+      <label class="f" for="note">Notă internă (opțional, nu se publică)</label>
+      <input type="text" id="note" placeholder="ex.: Colecția de iarnă — ie albastră">
+    </div>
+
+    <div class="card">
+      <h3><span class="step">3</span> Unde și când se publică</h3>
+      <div class="row" style="margin-bottom:14px">
+        <span class="hint">Ora implicită pentru destinațiile nou bifate:</span>
+        <div class="when" style="margin:0;padding:6px 10px" id="defaultWhen"></div>
+      </div>
+      <div class="nets" id="nets"></div>
+      <div class="tt-panel" id="ttPanel" hidden></div>
+    </div>
+  </section>
+
+  <!-- ───── ISTORIC ───── -->
+  <section class="view" id="v-istoric">
+    <div class="head">
+      <div><h2>Programări &amp; istoric</h2><p>Ce urmează să se publice, ce s-a publicat și ce a dat eroare.</p></div>
+      <button class="btn ghost small" id="refresh">Reîmprospătează</button>
+    </div>
+    <div id="posts"></div>
+  </section>
+</main>
+
+<div class="submitbar" id="submitbar" hidden>
+  <div class="submitbar-in">
+    <div class="sum" id="sum"></div>
+    <button class="btn big" id="submit" disabled>Programează</button>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

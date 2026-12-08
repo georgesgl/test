@@ -1,0 +1,9 @@
+{
+  "name": "palmyra-publisher",
+  "version": "1.0.0",
+  "description": "Portal de publicare și programare pe Instagram, Facebook Page și TikTok (API-uri oficiale)",
+  "main": "server.js",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node server.js" }
+}
